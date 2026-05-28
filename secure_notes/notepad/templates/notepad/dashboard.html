@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>Secret Notes</title></head>
+<body>
+    <h1>Secret Notes Dashboard</h1>
+    
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search notes..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+<!-- FLAW 2 Injection (XSS)-->
+<!-- FIX: change query|safe to query -->
+    {% if query %}
+        <p>Search results for: {{ query|safe }}</p>
+    {% endif %}
+
+    <a href="{% url 'create_note' %}">Create New Note</a>
+
+<ul>
+    {% for note in notes %}
+        <li>
+            <strong>{{ note.title }}</strong> (Author: {{ note.author.username }}) <br>
+            Secret PIN: {{ note.backup_pin }} <br>
+            <!-- FLAW 5: Cross-Site Request Forgery (CSRF) -->
+            <!-- FIX: Uncomment the csrf_token tag below -->
+            <form action="{% url 'delete_note' note.id %}" method="POST" style="display:inline;">
+                <!--{% csrf_token %}-->
+                <button type="submit">Delete Note</button>
+            </form>
+        </li>
+        <hr>
+    {% endfor %}
+    </ul>
+</body>
+</html>

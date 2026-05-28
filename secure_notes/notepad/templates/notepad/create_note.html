@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Create Note</title></head>
+<body>
+    <h1>Create a Secret Note</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Title:</label><br>
+        <input type="text" name="title" required><br><br>
+        
+        <label>Content:</label><br>
+        <textarea name="content" required></textarea><br><br>
+        
+        <label>Backup PIN:</label><br>
+        <input type="text" name="backup_pin" required><br><br>
+        
+        <button type="submit">Save Note</button>
+    </form>
+</body>
+</html>
